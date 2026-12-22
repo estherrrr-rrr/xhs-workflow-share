@@ -431,7 +431,7 @@ strong { font-weight: 700; color: var(--ink-1); }
   color: var(--ink-2);
   line-height: 1.5;
 }
-/* P03 左右卡片视觉对调 */
+/* P03 左右卡片视觉对调（不改 DOM 顺序，100% 保留浏览器已编辑文案不串位） */
 .slide[data-slide-id="p-solution"] .grid-2 > .card:first-child { order: 2; }
 .slide[data-slide-id="p-solution"] .grid-2 > .card:last-child { order: 1; }
 
@@ -594,7 +594,7 @@ strong { font-weight: 700; color: var(--ink-1); }
 }
 
 /* ==========================================================================
-   导航控件（顶部进度点 + 底部翻页/页码）
+   导航控件（顶部进度点 + 底部翻页/页码 + 编辑模式）
    ========================================================================== */
 .slide-progress {
   position: fixed;
@@ -656,6 +656,34 @@ body.on-dark .nav-btn:hover { background: rgba(255,255,255,0.22); }
 body.on-dark .page-number { color: rgba(255,255,255,0.5); }
 body.on-dark .page-number .current { color: #fff; }
 
+.top-actions {
+  position: fixed;
+  top: 14px;
+  right: 24px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.edit-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--bg-page);
+  color: var(--ink-2);
+  box-shadow: var(--shadow-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.edit-btn.active { background: var(--brand); color: #fff; }
+body.on-dark .edit-btn { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); box-shadow: none; }
+body.on-dark .edit-btn.active { background: var(--brand); color: #fff; }
+
 .keyboard-hint {
   position: fixed;
   left: 28px;
@@ -668,16 +696,28 @@ body.on-dark .page-number .current { color: #fff; }
 .keyboard-hint.hidden { opacity: 0; pointer-events: none; }
 body.on-dark .keyboard-hint { color: rgba(255,255,255,0.45); }
 
-body .tag.is-empty,
-body .review-badge.is-empty,
-body .part-label.is-empty,
-body .zoom-tip.is-empty,
-body .skill-qr-box span.is-empty,
-body .skill-qr-head.is-empty,
-body .highlight-bar.is-empty,
-body .cover-kpi .desc.is-empty {
+body.editing [] {
+  outline: 1.5px dashed var(--brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+body:not(.editing) .tag.is-empty,
+body:not(.editing) .review-badge.is-empty,
+body:not(.editing) .part-label.is-empty,
+body:not(.editing) .zoom-tip.is-empty,
+body:not(.editing) .skill-qr-box span.is-empty,
+body:not(.editing) .skill-qr-head.is-empty,
+body:not(.editing) .highlight-bar.is-empty,
+body:not(.editing) .cover-kpi .desc.is-empty {
   display: none !important;
 }
+body.editing .tag.is-empty {
+  background: transparent;
+  color: var(--ink-3);
+  min-width: 28px;
+  opacity: 0.45;
+}
+
 /* ==========================================================================
    原版案例交互布局（步骤条 + 截图证据 + 问题/解法 + Lightbox 放大）
    ========================================================================== */
@@ -1564,7 +1604,7 @@ body .cover-kpi .desc.is-empty {
               <h3>效率优势</h3>
               <span class="tag brand is-empty"><br></span>
             </div>
-            <p>搜索页直接批量抓笔记链接；<br>后台多空间支持并行跑任务，压缩多天人肉工时</p>
+            <p>搜索页直接批量抓笔记链接；<div>后台多空间支持并行跑任务，压缩多天人肉工时</div></p>
           </div>
 
           <div class="compact-block">
@@ -1592,7 +1632,7 @@ body .cover-kpi .desc.is-empty {
               <h3>Ego Lite 浏览器（规避风控与低效浏览）</h3>
               <span class="tag warning is-empty"><br></span>
             </div>
-            <p>基于搜索词在结果页批量拿链接、不高频点开详情页，降低风控触发；<br>支持后台多空间并行</p>
+            <p>基于搜索词在结果页批量拿链接、不高频点开详情页，降低风控触发；<div>支持后台多空间并行</div></p>
           </div>
 
           <div class="compact-block">
@@ -2009,6 +2049,7 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape') lb.classList.remove('open');
     return;
   }
+  if (document.activeElement && document.activeElement.isContentEditable) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
     e.preventDefault(); next();
   } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
