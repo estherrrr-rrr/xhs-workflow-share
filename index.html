@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>用 AI 跑通小红书笔记采集与分析 · 组内技能分享 V2</title>
@@ -432,7 +431,7 @@ strong { font-weight: 700; color: var(--ink-1); }
   color: var(--ink-2);
   line-height: 1.5;
 }
-/* P03 左右卡片视觉对调（不改 DOM 顺序，100% 保留浏览器已编辑文案不串位） */
+/* P03 左右卡片视觉对调 */
 .slide[data-slide-id="p-solution"] .grid-2 > .card:first-child { order: 2; }
 .slide[data-slide-id="p-solution"] .grid-2 > .card:last-child { order: 1; }
 
@@ -595,7 +594,7 @@ strong { font-weight: 700; color: var(--ink-1); }
 }
 
 /* ==========================================================================
-   导航控件（顶部进度点 + 底部翻页/页码 + 编辑模式）
+   导航控件（顶部进度点 + 底部翻页/页码）
    ========================================================================== */
 .slide-progress {
   position: fixed;
@@ -657,34 +656,6 @@ body.on-dark .nav-btn:hover { background: rgba(255,255,255,0.22); }
 body.on-dark .page-number { color: rgba(255,255,255,0.5); }
 body.on-dark .page-number .current { color: #fff; }
 
-.top-actions {
-  position: fixed;
-  top: 14px;
-  right: 24px;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.edit-btn {
-  height: 32px;
-  padding: 0 12px;
-  border-radius: var(--radius-pill);
-  border: none;
-  background: var(--bg-page);
-  color: var(--ink-2);
-  box-shadow: var(--shadow-subtle);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.edit-btn.active { background: var(--brand); color: #fff; }
-body.on-dark .edit-btn { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); box-shadow: none; }
-body.on-dark .edit-btn.active { background: var(--brand); color: #fff; }
-
 .keyboard-hint {
   position: fixed;
   left: 28px;
@@ -697,28 +668,16 @@ body.on-dark .edit-btn.active { background: var(--brand); color: #fff; }
 .keyboard-hint.hidden { opacity: 0; pointer-events: none; }
 body.on-dark .keyboard-hint { color: rgba(255,255,255,0.45); }
 
-body.editing [] {
-  outline: 1.5px dashed var(--brand);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-body:not(.editing) .tag.is-empty,
-body:not(.editing) .review-badge.is-empty,
-body:not(.editing) .part-label.is-empty,
-body:not(.editing) .zoom-tip.is-empty,
-body:not(.editing) .skill-qr-box span.is-empty,
-body:not(.editing) .skill-qr-head.is-empty,
-body:not(.editing) .highlight-bar.is-empty,
-body:not(.editing) .cover-kpi .desc.is-empty {
+body .tag.is-empty,
+body .review-badge.is-empty,
+body .part-label.is-empty,
+body .zoom-tip.is-empty,
+body .skill-qr-box span.is-empty,
+body .skill-qr-head.is-empty,
+body .highlight-bar.is-empty,
+body .cover-kpi .desc.is-empty {
   display: none !important;
 }
-body.editing .tag.is-empty {
-  background: transparent;
-  color: var(--ink-3);
-  min-width: 28px;
-  opacity: 0.45;
-}
-
 /* ==========================================================================
    原版案例交互布局（步骤条 + 截图证据 + 问题/解法 + Lightbox 放大）
    ========================================================================== */
@@ -1473,9 +1432,11 @@ body.editing .tag.is-empty {
 }
 </style>
 </head>
-<body class="scope-deck">
+<body class="scope-deck on-dark">
 
 <div class="slide-progress" id="slideProgress"></div>
+
+
 <main class="deck">
 
   <!-- ==================== P01 封面（深色 1/2） ==================== -->
@@ -1486,15 +1447,15 @@ body.editing .tag.is-empty {
       <div class="cover-meta">
         <div class="cover-kpi">
           <div class="num">640篇笔记特征分析</div>
-          <div class="desc is-empty"></div>
+          <div class="desc is-empty"><br></div>
         </div>
         <div class="cover-kpi">
           <div class="num">1k+篇、1w+图片地点提取</div>
-          <div class="desc is-empty"></div>
+          <div class="desc is-empty"><br></div>
         </div>
         <div class="cover-kpi">
           <div class="num">整合EgoLite+IQS工具</div>
-          <div class="desc is-empty"></div>
+          <div class="desc is-empty"><br></div>
         </div>
       </div>
       <div class="cover-scenes">
@@ -1529,16 +1490,16 @@ body.editing .tag.is-empty {
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="icon-badge warning">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
               </div>
-              <h3>方式1：人工硬扒</h3>
+              <h3>方式1：人工查找与分析</h3>
             </div>
-            <span class="tag warning">效率极低 · 难规模化</span>
+            <span class="tag warning is-empty"><br></span>
           </div>
           <ul class="list muted">
             <li>重复劳动高</li>
             <li>跨笔记分析难统一口径</li>
-            <li>难以沉淀复查</li>
+            <li>沉淀复查困难</li>
           </ul>
         </article>
 
@@ -1546,23 +1507,23 @@ body.editing .tag.is-empty {
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="icon-badge danger">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
               </div>
               <h3>方式 2：直接给 AI 下指令「帮我分析小红书」</h3>
             </div>
-            <span class="tag danger">3 个致命缺口</span>
+            <span class="tag danger is-empty"><br></span>
           </div>
           <ul class="list">
             <li>易触发访问限制</li>
-            <li>原文内容采集易丢失关键信息</li>
+            <li>原文采集获取不到/易丢失关键信息</li>
             <li>需要AI模仿人工多篇浏览，效率低</li>
           </ul>
         </article>
       </div>
 
       <div class="highlight-bar">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
-        <span><strong>核心破局思路：</strong>把「平台风控应对」与「结构化采集解析」拆成确定性工程流水线，再把干净、可溯源的原始数据交给 AI 深度分析。</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"></path><path d="m16.2 7.8 2.9-2.9"></path><path d="M18 12h4"></path><path d="m16.2 16.2 2.9 2.9"></path><path d="M12 18v4"></path><path d="m4.9 19.1 2.9-2.9"></path><path d="M2 12h4"></path><path d="m4.9 4.9 2.9 2.9"></path></svg>
+        <span><strong>核心思路：</strong>把「结构化采集解析」与「平台风控应对」拆成确定性工程流水线，再把干净、可溯源的原始数据交给 AI 深度分析</span>
       </div>
     </div>
   </section>
@@ -1591,17 +1552,17 @@ body.editing .tag.is-empty {
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="icon-badge success">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </div>
               <h3>方案优势：效率与质量双提升</h3>
             </div>
-            <span class="tag success is-empty"></span>
+            <span class="tag success is-empty"><br></span>
           </div>
 
           <div class="compact-block">
             <div class="compact-block-head">
               <h3>效率优势</h3>
-              <span class="tag brand is-empty"></span>
+              <span class="tag brand is-empty"><br></span>
             </div>
             <p>搜索页直接批量抓笔记链接；<br>后台多空间支持并行跑任务，压缩多天人肉工时</p>
           </div>
@@ -1609,7 +1570,7 @@ body.editing .tag.is-empty {
           <div class="compact-block">
             <div class="compact-block-head">
               <h3>交付质量优势</h3>
-              <span class="tag blue is-empty"></span>
+              <span class="tag blue is-empty"><br></span>
             </div>
             <p>先试跑供人工审核再批量，全量数据结构化输出，每条结论都可回溯原帖</p>
           </div>
@@ -1619,17 +1580,17 @@ body.editing .tag.is-empty {
           <div class="card-head">
             <div class="card-title-wrap">
               <div class="icon-badge">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
               </div>
               <h3>整合两个提效工具</h3>
             </div>
-            <span class="tag brand is-empty"></span>
+            <span class="tag brand is-empty"><br></span>
           </div>
 
           <div class="compact-block">
             <div class="compact-block-head">
               <h3>Ego Lite 浏览器（规避风控与低效浏览）</h3>
-              <span class="tag warning is-empty"></span>
+              <span class="tag warning is-empty"><br></span>
             </div>
             <p>基于搜索词在结果页批量拿链接、不高频点开详情页，降低风控触发；<br>支持后台多空间并行</p>
           </div>
@@ -1637,7 +1598,7 @@ body.editing .tag.is-empty {
           <div class="compact-block">
             <div class="compact-block-head">
               <h3>阿里云 IQS 解析服务（规避信息丢失）</h3>
-              <span class="tag blue is-empty"></span>
+              <span class="tag blue is-empty"><br></span>
             </div>
             <p>传入原帖链接即可自动解析正文、封面、全部静态图、话题与互动，免去浏览器逐篇点开详情和图文信息丢失</p>
           </div>
@@ -1649,19 +1610,19 @@ body.editing .tag.is-empty {
   <!-- ==================== P04 案例转场（深色 2/2，保持原文不动） ==================== -->
   <section class="slide dark" data-slide-id="p-cases-intro">
     <div class="slide-inner">
-      <div class="part-label">REAL CASES · 双实战验证</div>
-      <h1>光讲方法不够，看两个真实业务课题怎么跑出结果</h1>
-      <p class="lead">下面按真实执行过程完整复盘两个案例，每个案例讲完重点拆解<strong>实际踩到的坑和对应的解法</strong>。</p>
+      <div class="part-label is-empty"><br></div>
+      <h1>我的实操案例</h1>
+      <p class="lead"><br></p>
       <div class="grid-2" style="margin-top:var(--space-4);">
         <div class="dark-glass">
-          <span class="tag brand" style="margin-bottom:10px;">CASE 01 · 竞品推广拆解</span>
-          <h3>圆周旅迹小红书推广笔记调研</h3>
-          <p style="font-size:var(--fs-deck-small);color:rgba(255,255,255,0.72);margin-top:6px;">研究圆周旅迹推广笔记，寻找滴滴可借鉴的推广方式；随后重点拆解「任务频繁自动暂停」与「AI 判定偏差」两个坑及解法。</p>
+          <span class="tag brand" style="margin-bottom:10px;">CASE 01</span>
+          <h3>圆周旅迹推广策略研究</h3>
+          <p style="font-size:var(--fs-deck-small);color:rgba(255,255,255,0.72);margin-top:6px;"><span style="color: rgba(255, 255, 255, 0.78); background-color: rgba(255, 255, 255, 0.07);">AI自动搜索和采集笔记、IQS解析全部图片、正文并结构化，分析全部笔记得出笔记类型与占比结论</span></p>
         </div>
         <div class="dark-glass">
-          <span class="tag blue" style="margin-bottom:10px;">CASE 02 · 多城市攻略摸底</span>
-          <h3>小红书多城市推荐地点数量统计</h3>
-          <p style="font-size:var(--fs-deck-small);color:rgba(255,255,255,0.72);margin-top:6px;">从 17 个城市 × 50 篇热门笔记/城提取推荐地点并去重统计；随后重点拆解「链接频繁失效」与「任务耗时过长」两个坑及解法。</p>
+          <span class="tag blue" style="margin-bottom:10px;">CASE 02</span>
+          <h3>多城市多笔记种草地点数统计</h3>
+          <p style="font-size:var(--fs-deck-small);color:rgba(255,255,255,0.72);margin-top:6px;"><span style="color: rgba(255, 255, 255, 0.78); background-color: rgba(255, 255, 255, 0.07);">逐篇笔记提取解析、归并 1374 个独立推荐地点，支撑首投城市决策</span></p>
         </div>
       </div>
     </div>
@@ -1671,13 +1632,13 @@ body.editing .tag.is-empty {
   <section class="slide" data-slide-id="p-case1-flow">
     <div class="slide-inner">
       <div class="slide-header">
-        <div class="part-label">CASE 01</div>
+        <div class="part-label">CASE 01&nbsp;</div>
         <h2>圆周旅迹推广策略研究</h2>
         <p class="lead">研究圆周旅迹推广笔记与策略，寻找滴滴可借鉴的推广方式</p>
         <div class="case-tools">工具：Codex、Ego Lite浏览器、阿里云IQS链接解析服务</div>
       </div>
 
-      <div class="case-workbench" data-case-tabs>
+      <div class="case-workbench" data-case-tabs="">
         <nav class="step-rail" aria-label="案例一工作流程">
           <button type="button" class="rail-step active" data-step="0"><span class="rail-num">01</span><span>说明目标</span></button>
           <div class="rail-step"><span class="rail-num">02</span><span>少量试跑</span></div>
@@ -1690,18 +1651,18 @@ body.editing .tag.is-empty {
           <div class="proof-panel active" data-proof="0">
             <div class="proof-head">
               <h3>确认目标并试跑</h3>
-              <span class="tag brand">01 说明目标</span>
+              <span class="tag brand is-empty"></span>
             </div>
             <div class="proof-img-wrap">
-              <img src="assets/case1-step0.png" alt="确认目标并试跑" data-zoom>
+              <img src="assets/case1-step0.png" alt="确认目标并试跑" data-zoom="">
             </div>
-            <div class="zoom-tip">点击左侧「01 / 03」切换步骤 · 点击图片查看大图</div>
+            <div class="zoom-tip is-empty"><br></div>
           </div>
 
           <div class="proof-panel" data-proof="2">
             <div class="proof-head">
-              <h3>试跑纠偏：问题举例与应对方案</h3>
-              <span class="tag blue">03 审核与修改</span>
+              <h3><br></h3>
+              <span class="tag blue is-empty"><br></span>
             </div>
 
             <div class="review-grid">
@@ -1718,12 +1679,12 @@ body.editing .tag.is-empty {
                   <div class="review-card-text">把「猎奇引流」和「旅行体验」统称为「悬念体验型」</div>
                   <div class="img-slot-row">
                     <div class="img-slot">
-                      <img src="assets/case1-bias-1.jpg" alt="猎奇引流：疑似某旅行规划APP功能规划图泄秘" data-zoom>
-                      <div class="img-slot-label">猎奇引流笔记（点击放大）</div>
+                      <img src="assets/case1-bias-1.jpg" alt="猎奇引流：疑似某旅行规划APP功能规划图泄秘" data-zoom="">
+                      <div class="img-slot-label"><br></div>
                     </div>
                     <div class="img-slot">
-                      <img src="assets/case1-bias-2.jpg" alt="旅行体验：我反复回到南京的理由" data-zoom>
-                      <div class="img-slot-label">旅行体验笔记（点击放大）</div>
+                      <img src="assets/case1-bias-2.jpg" alt="旅行体验：我反复回到南京的理由" data-zoom="">
+                      <div class="img-slot-label"><br></div>
                     </div>
                   </div>
                   <div class="review-fix">解法：人工抽查拆清两类笔记特征，重定分类标准</div>
@@ -1772,7 +1733,7 @@ body.editing .tag.is-empty {
               </div>
             </div>
 
-            <div class="zoom-tip">点击左侧「01 / 03」切换步骤</div>
+            <div class="zoom-tip is-empty"><br></div>
           </div>
         </div>
       </div>
@@ -1787,7 +1748,7 @@ body.editing .tag.is-empty {
         <h2>圆周旅迹推广策略研究：核心交付</h2>
       </div>
 
-      <div data-case-tabs style="display:flex;flex-direction:column;gap:clamp(12px,1.4vw,18px);">
+      <div data-case-tabs="" style="display:flex;flex-direction:column;gap:clamp(12px,1.4vw,18px);">
         <div class="delivery-tabs" role="tablist" aria-label="核心交付维度">
           <button type="button" class="delivery-tab rail-step active" data-step="0" style="width:auto;">① 笔记类型</button>
           <button type="button" class="delivery-tab rail-step" data-step="1" style="width:auto;">② 地域分布</button>
@@ -1797,23 +1758,23 @@ body.editing .tag.is-empty {
         <div class="delivery-stage">
           <div class="proof-panel active" data-proof="0">
             <div class="delivery-img-wrap">
-              <img src="assets/case1-delivery-1.jpg" alt="① 笔记类型" data-zoom>
+              <img src="assets/case1-delivery-1.jpg" alt="① 笔记类型" data-zoom="">
             </div>
             <div class="zoom-tip">点击上方标签切换交付模块 · 点击图片全屏放大</div>
           </div>
 
           <div class="proof-panel" data-proof="1">
             <div class="delivery-img-wrap">
-              <img src="assets/case1-delivery-2.jpg" alt="② 地域分布" data-zoom>
+              <img src="assets/case1-delivery-2.jpg" alt="② 地域分布" data-zoom="">
             </div>
             <div class="zoom-tip">点击上方标签切换交付模块 · 点击图片全屏放大</div>
           </div>
 
           <div class="proof-panel" data-proof="2">
             <div class="delivery-img-wrap">
-              <img src="assets/case1-delivery-3.jpg" alt="③ 主要宣传主张" data-zoom>
+              <img src="assets/case1-delivery-3.jpg" alt="③ 主要宣传主张" data-zoom="">
             </div>
-            <div class="zoom-tip">点击上方标签切换交付模块 · 点击图片全屏放大</div>
+            <div class="zoom-tip is-empty"><br></div>
           </div>
         </div>
       </div>
@@ -1824,13 +1785,13 @@ body.editing .tag.is-empty {
   <section class="slide" data-slide-id="p-case2-flow">
     <div class="slide-inner">
       <div class="slide-header">
-        <div class="part-label">CASE 02</div>
+        <div class="part-label">CASE 02&nbsp;</div>
         <h2>小红书多城市推荐地点数量统计</h2>
         <p class="lead">从 17 个城市 × 50 篇热门笔记/城中提取推荐的地点信息，去重统计出全部城市推荐地点数</p>
-        <div class="case-tools">工具：Codex、Ego Lite浏览器、阿里云IQS链接解析服务、小红书点点</div>
+        <div class="case-tools">工具：Codex、Codex、Ego Lite浏览器、阿里云IQS链接解析服务、小红书点点</div>
       </div>
 
-      <div class="case-workbench" data-case-tabs>
+      <div class="case-workbench" data-case-tabs="">
         <nav class="step-rail" aria-label="案例二工作流程">
           <button type="button" class="rail-step active" data-step="0"><span class="rail-num">01</span><span>说明目标</span></button>
           <div class="rail-step"><span class="rail-num">02</span><span>少量试跑</span></div>
@@ -1843,18 +1804,18 @@ body.editing .tag.is-empty {
           <div class="proof-panel active" data-proof="0">
             <div class="proof-head">
               <h3>定义城市筛选与地点统计任务</h3>
-              <span class="tag brand">01 说明目标</span>
+              <span class="tag brand is-empty"></span>
             </div>
             <div class="proof-img-wrap">
-              <img src="assets/case2-step0.png" alt="定义城市筛选与地点统计任务" data-zoom>
+              <img src="assets/case2-step0.png" alt="定义城市筛选与地点统计任务" data-zoom="">
             </div>
-            <div class="zoom-tip">点击左侧「01 / 03」切换步骤 · 点击图片查看大图</div>
+            <div class="zoom-tip is-empty"><br></div>
           </div>
 
           <div class="proof-panel" data-proof="2">
             <div class="proof-head">
-              <h3>案例二过程纠偏：补齐信息与压缩耗时</h3>
-              <span class="tag blue">03 审核与修改</span>
+              <h3>检查试跑结果、效率是否需要调整</h3>
+              <span class="tag blue is-empty"><br></span>
             </div>
 
             <div class="review-grid" style="grid-template-columns:1fr 1fr;">
@@ -1870,7 +1831,7 @@ body.editing .tag.is-empty {
                   <div class="review-card-title">问题：样本缺少「目的地怎么去」的交通依据</div>
                   <div class="review-fix">解法：调整检索方向，直接采信小红书点点整合结果</div>
                   <div class="review-shot-wrap">
-                    <img src="assets/case2-step2.png" alt="补充小红书点点交通攻略检索指令" data-zoom>
+                    <img src="assets/case2-step2.png" alt="补充小红书点点交通攻略检索指令" data-zoom="">
                   </div>
                 </div>
               </div>
@@ -1887,13 +1848,13 @@ body.editing .tag.is-empty {
                   <div class="review-card-title">问题：全量采集耗时过长（原估 2–3 天）</div>
                   <div class="review-fix blue">解法：讨论简化方案（长文改结构化表、交通集中查点点等）</div>
                   <div class="review-shot-wrap">
-                    <img src="assets/case2-efficiency.png" alt="讨论任务耗时与流程简化方案的原始对话" data-zoom>
+                    <img src="assets/case2-efficiency.png" alt="讨论任务耗时与流程简化方案的原始对话" data-zoom="">
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="zoom-tip">点击左侧「01 / 03」切换步骤 · 点击截图查看大图</div>
+            <div class="zoom-tip is-empty"><br></div>
           </div>
         </div>
       </div>
@@ -1904,28 +1865,28 @@ body.editing .tag.is-empty {
   <section class="slide" data-slide-id="p-case2-delivery">
     <div class="slide-inner">
       <div class="slide-header">
-        <div class="part-label">CASE 02 · 核心交付</div>
-        <h2>多城市推荐地点数量统计：核心交付</h2>
+        <div class="part-label">CASE 02&nbsp;</div>
+        <h2>核心交付</h2>
       </div>
 
       <div class="grid-2">
         <article class="card">
           <div class="card-head">
-            <h3>TOP 1–10 · 头部城市</h3>
-            <span class="tag brand">点击放大</span>
+            <h3>TOP 1–10排名</h3>
+            <span class="tag brand is-empty"></span>
           </div>
           <div class="rank-card-wrap">
-            <img src="assets/case2-rank-1.png" alt="22城推荐地点排序 TOP 1-10" data-zoom>
+            <img src="assets/case2-rank-1.png" alt="22城推荐地点排序 TOP 1-10" data-zoom="">
           </div>
         </article>
 
         <article class="card">
           <div class="card-head">
-            <h3>TOP 11–22 · 其余对比城市</h3>
-            <span class="tag blue">点击放大</span>
+            <h3>TOP 11–22排名</h3>
+            <span class="tag blue is-empty"></span>
           </div>
           <div class="rank-card-wrap">
-            <img src="assets/case2-rank-2.png" alt="22城推荐地点排序 TOP 11-22" data-zoom>
+            <img src="assets/case2-rank-2.png" alt="22城推荐地点排序 TOP 11-22" data-zoom="">
           </div>
         </article>
       </div>
@@ -1943,42 +1904,42 @@ body.editing .tag.is-empty {
         <div class="skill-qr-head">
           <span>技能名称</span>
           <span>核心作用</span>
-          <span style="text-align:center;">扫码获取（可放大）</span>
+          <span style="text-align:center;">扫码获取</span>
         </div>
 
         <article class="skill-qr-row">
           <div class="skill-qr-name">
-            <span class="tag brand">本次分享 · 团队版</span>
+            <span class="tag brand">本次分享</span>
             <a href="assets/xhs-note-research-skill.zip" download="小红书笔记爬取skill.zip">小红书笔记研究 skill</a>
           </div>
           <p class="skill-qr-desc">按目标搜索并采集小红书笔记链接，通过 IQS 批量解析正文、封面与全部静态图，沉淀结构化表格并按业务需求完成整理和分析。</p>
           <div class="skill-qr-box">
-            <img src="assets/qr-xhs-skill.svg" alt="小红书笔记研究 skill 二维码" data-zoom>
-            <span>扫码访问页面下载</span>
+            <img src="assets/qr-xhs-skill.svg" alt="小红书笔记研究 skill 二维码" data-zoom="">
+            <span class="is-empty"><br></span>
           </div>
         </article>
 
         <article class="skill-qr-row">
           <div class="skill-qr-name">
-            <span class="tag blue">跨平台公开内容</span>
+            <span class="tag blue">跨平台公开内容skill</span>
             <a href="https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md" target="_blank" rel="noopener">agent-reach</a>
           </div>
           <p class="skill-qr-desc">在 B 站、YouTube、Reddit、X 等平台搜索和读取公开内容，获取笔记、帖子、评论及视频字幕，为跨平台资料采集提供输入。</p>
           <div class="skill-qr-box">
-            <img src="assets/qr-agent-reach.svg" alt="agent-reach 安装指南二维码" data-zoom>
-            <span>扫码查看安装文档</span>
+            <img src="assets/qr-agent-reach.svg" alt="agent-reach 安装指南二维码" data-zoom="">
+            <span class="is-empty"><br></span>
           </div>
         </article>
 
         <article class="skill-qr-row">
           <div class="skill-qr-name">
-            <span class="tag success">近 30 天讨论趋势</span>
+            <span class="tag success">近 30 天讨论趋势skill</span>
             <a href="https://github.com/mvanhorn/last30days-skill#install" target="_blank" rel="noopener">last30days</a>
           </div>
           <p class="skill-qr-desc">围绕指定主题检索 Reddit、X、YouTube、TikTok、Hacker News 等平台过去 30 天的公开讨论与动态，汇总用户反馈、趋势及可追溯来源。</p>
           <div class="skill-qr-box">
-            <img src="assets/qr-last30days.svg" alt="last30days 安装方式二维码" data-zoom>
-            <span>扫码查看安装方式</span>
+            <img src="assets/qr-last30days.svg" alt="last30days 安装方式二维码" data-zoom="">
+            <span class="is-empty"><br></span>
           </div>
         </article>
       </div>
@@ -1992,15 +1953,15 @@ body.editing .tag.is-empty {
   <img id="lightboxImg" alt="原始截图预览">
 </div>
 
-<div class="keyboard-hint" id="keyboardHint">← / → 翻页 · Space 下一页 · F 全屏 · 点击截图/二维码可放大 </div>
+<div class="keyboard-hint hidden" id="keyboardHint">← / → 翻页 · Space 下一页 · F 全屏 · 点击截图/二维码可放大</div>
 
 <div class="deck-controls">
   <button class="nav-btn" id="prevBtn" aria-label="上一页">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
   </button>
-  <div class="page-number" id="pageNumber"><span class="current">01</span> / <span class="total">11</span></div>
+  <div class="page-number" id="pageNumber"><span class="current">01</span> / <span class="total">09</span></div>
   <button class="nav-btn" id="nextBtn" aria-label="下一页">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
   </button>
 </div>
 
@@ -2048,7 +2009,6 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape') lb.classList.remove('open');
     return;
   }
-  if (document.activeElement && document.activeElement.isContentEditable) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
     e.preventDefault(); next();
   } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
@@ -2115,5 +2075,6 @@ lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'))
 lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
 
 </script>
-</body>
-</html>
+
+
+</body></html>
